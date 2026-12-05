@@ -22,16 +22,20 @@ def connect_db():
     )
 
 def showall(id):
-    conn = connect_db()
-    cur = conn.cursor()
-    sql: LiteralString =  """ SELECT *
-        FROM password_entries
-        where user_id = %s
-        """
-
-    _ = cur.execute(sql, (id))
-    results = cur.fetchall()
-    return results
+    try:
+        conn = connect_db()
+        cur = conn.cursor()
+        sql: LiteralString =  """ SELECT *
+            FROM password_entries
+            where user_id = %s
+            """
+    
+        _ = cur.execute(sql, (id))
+        results = cur.fetchall()
+        return results
+    finally:
+        conn.close()
+        cur.close()
 
 
 def edit(id: int, username=None, password=None,
