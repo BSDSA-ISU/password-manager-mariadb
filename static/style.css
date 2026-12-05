@@ -132,6 +132,7 @@ header {
     border-color: var(--border);
 }
 
+
 /* DROPDOWN */
 
 .dropdown {
@@ -140,6 +141,7 @@ header {
 
 .dropbtn {
     font-family: inherit;
+    cursor: pointer;
 }
 
 .arrow {
@@ -158,7 +160,7 @@ header {
     opacity: 0;
 
     position: absolute;
-    top: calc(100% + 10px);
+    top: 100%;
     right: 0;
 
     min-width: 190px;
@@ -170,11 +172,22 @@ header {
 
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
 
-    transform: translateY(8px);
-    transition: all 0.2s ease;
+    transform: translateY(5px);
+    transition: opacity 0.2s ease, transform 0.2s ease,
+                visibility 0.2s;
 
     pointer-events: none;
     z-index: 1001;
+}
+
+/* Invisible bridge between button and dropdown */
+.dropdown-content::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    height: 10px;
 }
 
 .dropdown:hover .dropdown-content,
