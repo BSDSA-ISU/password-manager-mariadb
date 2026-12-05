@@ -17,13 +17,16 @@
             <div class="comment-box"><p>{{ item.comment }}</p></div>
         {% endif %}
     </div>
-<!-- Inside your loop -->
+
     <div class="card-actions">
-        <!-- The secret sauce is the data-password attribute -->
         <button class="explore-btn copy-btn" data-password="{{ item.password }}">
             <span>📋</span> Copy
         </button>
-        <button class="small-delete-btn">Delete</button>
+        
+        <form action="/delete/{{ item.id }}" method="POST" style="display: inline;" onsubmit="return confirm('Delete password for {{ item.website }}?');">
+            <button type="submit" class="small-delete-btn">Delete</button>
+        </form>
+        
         <button class="small-edit-btn" onclick="window.location.href='/edit/{{ item.id }}';">Edit</button>
     </div>
 </div>

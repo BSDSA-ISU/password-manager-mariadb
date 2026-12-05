@@ -9,25 +9,42 @@
 </head>
 <body>
     
+
 <header class="navbar">
     <div class="nav-container">
-        <div class="logo">
-            <img src="/static/logo.png" style="border-radius: 50%;">
-            <span>Passwords</span>
-        </div>
 
-        <nav>
+        <a href="/" class="logo">
+            <img src="/static/logo.png" alt="Passwords Logo">
+            <span>Passwords</span>
+        </a>
+
+        <nav class="nav-links">
+            <a class="nav-link" href="/add/{{ current_user.id }}">
+                <span>+</span> Add Password
+            </a>
+
             <div class="dropdown">
-              <button class="dropbtn">Menu</button>
-              <div class="dropdown-content">
-                <a href="https://github.com/BSDSA-ISU/MariaDb-sql">Github Link</Link:css></a>
-                <a href="/add/{{ current_user.id }}">add</Link:css></a>
-                <a href="/logout">Logout</Link:css></a>
-              </div>
+                <button class="dropbtn" type="button">
+                    Menu
+                    <span class="arrow">▾</span>
+                </button>
+
+                <div class="dropdown-content">
+                    <a href="https://github.com/BSDSA-ISU/password-manager-mariadb"
+                       target="_blank" rel="noopener noreferrer">
+                        <span>⌘</span> Github
+                    </a>
+
+                    <a href="/logout" class="logout-link">
+                        <span>↪</span> Logout
+                    </a>
+                </div>
             </div>
         </nav>
+
     </div>
 </header>
+
 
 <main class="container">
     <section class="hero">
