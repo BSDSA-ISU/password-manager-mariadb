@@ -98,5 +98,28 @@ def add(id: int, username=None, password=None,
         curr.close()
         conn.close()
 
+def delete(id: int):
+    conn = connect_db()
+    curr = conn.cursor()
+
+    sql = """
+        DELETE FROM password_entries
+        WHERE id = %s;
+    """
+    try:
+        curr.execute(sql, (id,))
+        conn.commit()
+        
+        if curr.rowcount == 0:
+            return False, "No such ID found."
+            
+        return True, "Successfully deleted."
+    except Exception as e:
+        conn.rollback()
+        return False, f"Database error: {str(e)}"
+    finally:
+        curr.close()
+        conn.close()
+
 if __name__ == "__main__":
     print(showall(1))

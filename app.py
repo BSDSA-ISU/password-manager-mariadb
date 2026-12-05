@@ -60,6 +60,15 @@ def load_user(user_id):
         return User(user_data[0], user_data[1])
     return None
 
+# make sure the cache entry fixes itself
+@app.after_request
+def add_no_cache_headers(response):
+    if not request.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+    return response
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if current_user.is_authenticated:
@@ -232,6 +241,19 @@ def edit_password(id):
     }
 
     return render_template("edit.html", entry=entry)
+
+
+
+@app.route("/delete/<int:id>", methods=["POST"])
+def delete_entry(id):
+    # Replace 'delete' with your module name if imported, e.g., db.delete(id)
+    success, message = crud.delete(id)
+    
+    # Optional: if using Flask's flash() messages
+    # flash(message, "success" if success else "error")
+    
+    return redirect("/")  # Redirect back to your main index route
+
 
 def open_browser():
     webbrowser.open("http://127.0.0.1:42069")
